@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Control Académico de Tareas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="main-header">
+      <div class="header-title">
+        <h1>Control Académico de Tareas</h1>
+        <p class="subtitle">Gestión de entregas, materias y notificaciones</p>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-export-ics" class="btn btn-primary" title="Exportar todas las pendientes a Google Calendar">
+          📅 Exportar a Calendario
+        </button>
+        <button id="btn-export-json" class="btn btn-secondary" title="Exportar respaldo de datos">
+          💾 Exportar
+        </button>
+        <label class="btn btn-secondary file-upload-label" title="Importar archivo de respaldo">
+          📁 Importar
+          <input type="file" id="import-json-file" accept=".json" style="display: none;">
+        </label>
+        <button id="btn-notifications" class="btn-circle" title="Activar notificaciones de escritorio">🔔</button>
+        <button id="btn-theme" class="btn-circle" title="Alternar tema">🌙</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Formulario de Registro -->
+      <section class="card form-section">
+        <h2>Registrar Nueva Tarea</h2>
+        <form id="task-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="subject-select">Materia *</label>
+              <select id="subject-select" required>
+                <option value="" disabled selected>Selecciona una materia...</option>
+                <option value="Administración de Base de Datos">Administración de Base de Datos</option>
+                <option value="Principios de Ciberseguridad">Principios de Ciberseguridad</option>
+                <option value="Fundamentos Web">Fundamentos Web</option>
+                <option value="Gestión del Proceso de Desarrollo de Software">Gestión del Proceso de Desarrollo de Software</option>
+                <option value="Liderazgo y Emprendimiento">Liderazgo y Emprendimiento</option>
+                <option value="Interfaces de Usuario Avanzadas">Interfaces de Usuario Avanzadas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="teacher">Profesor (Automático)</label>
+              <input type="text" id="teacher" readonly placeholder="Selecciona una materia...">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="title">Descripción / Tarea a realizar *</label>
+            <input type="text" id="title" required placeholder="Ej. Práctica 2: Script de pentesting">
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="due-date">Fecha y Hora de Entrega *</label>
+              <input type="datetime-local" id="due-date" required>
+            </div>
+            <div class="form-group">
+              <label for="priority">Prioridad</label>
+              <select id="priority">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta (Urgente)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-submit">Guardar Tarea</button>
+        </form>
+      </section>
+
+      <!-- Panel de Tareas -->
+      <section class="card list-section">
+        <div class="list-header">
+          <h2>Lista de Tareas</h2>
+          <div class="filters">
+            <input type="text" id="filter-search" placeholder="Buscar por materia, tarea o profesor...">
+            <select id="filter-subject">
+              <option value="all">Todas las materias</option>
+              <option value="Administración de Base de Datos">Administración de Base de Datos</option>
+              <option value="Principios de Ciberseguridad">Principios de Ciberseguridad</option>
+              <option value="Fundamentos Web">Fundamentos Web</option>
+              <option value="Gestión del Proceso de Desarrollo de Software">Gestión del Proceso de Desarrollo de Software</option>
+              <option value="Liderazgo y Emprendimiento">Liderazgo y Emprendimiento</option>
+              <option value="Interfaces de Usuario Avanzadas">Interfaces de Usuario Avanzadas</option>
+            </select>
+            <select id="filter-status">
+              <option value="pending" selected>Solo pendientes</option>
+              <option value="urgent">Próximas a vencer (≤ 12 hrs)</option>
+              <option value="all">Todos los estados</option>
+              <option value="completed">Completadas</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="tasks-container" class="tasks-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
